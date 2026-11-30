@@ -1,4 +1,4 @@
-import { COVERAGE, FAQ, HERO, HOME_VISIT, PARTNERS, PROGRAMS, SERVICES } from '@/app/content'
+import { COVERAGE, FAQ, HERO, HOME_VISIT, PARTNERS, PROCESS, PROGRAMS, SERVICES, STANDARDS } from '@/app/content'
 import { PHONE_DISPLAY, PHONE_HREF } from '@/lib/contact'
 import { LEGAL_NAME, OG_IMAGE, SEO_DESCRIPTION, SEO_TITLE, SERVICE_AREAS, SITE_NAME, SITE_URL } from '@/lib/site'
 
@@ -69,7 +69,13 @@ export function structuredData() {
         inLanguage: 'en-US',
         isPartOf: { '@id': SITE_ID },
         about: { '@id': ORG_ID },
-        primaryImageOfPage: { '@type': 'ImageObject', ...OG_IMAGE },
+        primaryImageOfPage: {
+          '@type': 'ImageObject',
+          url: OG_IMAGE.url,
+          width: OG_IMAGE.width,
+          height: OG_IMAGE.height,
+          caption: OG_IMAGE.alt,
+        },
         mainEntity: { '@id': VISIT_ID },
       },
     ],
@@ -120,6 +126,14 @@ ${COVERAGE.body}
 ## Frequently asked questions
 
 ${FAQ.map(({ question, answer }) => `### ${question}\n\n${answer}`).join('\n\n')}
+
+## Collection process
+
+${PROCESS.steps.map(({ title, body }, index) => `${index + 1}. **${title}:** ${body}`).join('\n')}
+
+## Collection standards
+
+${STANDARDS.items.map(({ title, body }) => `- **${title}:** ${body}`).join('\n')}
 
 ## Programs and recurring visits
 
