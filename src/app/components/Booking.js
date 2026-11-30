@@ -264,13 +264,14 @@ export default function BookingProvider({ children }) {
                   </>
                 )}
 
-                {failure && <p className="form-error" role="alert">{failure} You can also call <a href={PHONE_HREF}>{PHONE_DISPLAY}</a>.</p>}
+                {failure && <p className="form-error" role="alert">{failure}</p>}
                 <div className="dialog-actions">
                   {!organization && step > 0 && <button type="button" className="button button-outline" onClick={() => changeStep(step - 1)} disabled={status === 'sending'}>Back</button>}
                   <button type="submit" className="button button-dark" disabled={status === 'sending'}>
                     {status === 'sending' ? 'Sending…' : organization ? 'Request a proposal' : ['Continue', 'Review visit', 'Send visit request'][step]}
                   </button>
                 </div>
+                <p className="booking-alt">Prefer to talk? Call <a href={PHONE_HREF}>{PHONE_DISPLAY}</a>.</p>
               </section>
             </form>
           )}

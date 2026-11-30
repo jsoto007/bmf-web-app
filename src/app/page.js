@@ -7,7 +7,7 @@ import HomeIcon, { HomeIcons } from './components/HomeIcon'
 import { MobileNavigation, ScrollMotion, VisitTabs } from './components/HomeInteractions'
 import { COVERAGE, FAQ, HERO, HOME_VISIT, NAV_LINKS, PARTNERS, PROCESS, PROGRAMS, SERVICES, STANDARDS } from './content'
 import { PHONE_DISPLAY, PHONE_HREF } from '@/lib/contact'
-import { LEGAL_NAME, SERVICE_AREAS } from '@/lib/site'
+import { HERO_IMAGE, LEGAL_NAME, SERVICE_AREAS } from '@/lib/site'
 import { StructuredData } from '@/lib/seo'
 
 export default function Home() {
@@ -70,7 +70,7 @@ function Hero() {
           </div>
           <div className="hero-art">
             <div className="hero-frame">
-              <Image src={homeVisit} alt="A phlebotomist and an older patient talking before an at-home blood draw" sizes="(max-width: 580px) 90vw, (max-width: 780px) 515px, (max-width: 1570px) 45vw, 700px" preload />
+              <Image src={homeVisit} alt={HERO_IMAGE.alt} sizes="(max-width: 580px) 90vw, (max-width: 780px) 515px, (max-width: 1570px) 45vw, 700px" preload />
             </div>
             <BookingButton className="hero-caption" recipient="Someone I care for"><span className="caption-icon"><HomeIcon name="heart" /></span><strong>Book for a loved one</strong></BookingButton>
           </div>
@@ -79,7 +79,7 @@ function Hero() {
       <div className="trust-band">
         <ul className="shell trust-list">
           <li data-reveal><HomeIcon name="home" /> No travel or waiting room</li>
-          <li data-reveal><HomeIcon name="shield" /> Certified phlebotomists</li>
+          <li data-reveal><HomeIcon name="shield" /><a className="trust-standards" href="#standards" aria-label="Certified phlebotomists and collection standards">Certified phlebotomists</a></li>
           <li data-reveal><HomeIcon name="calendar" /> Flexible scheduling</li>
         </ul>
       </div>

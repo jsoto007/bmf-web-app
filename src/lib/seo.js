@@ -1,12 +1,16 @@
 import { COVERAGE, FAQ, HERO, HOME_VISIT, PARTNERS, PROCESS, PROGRAMS, SERVICES, STANDARDS } from '@/app/content'
 import { PHONE_DISPLAY, PHONE_HREF } from '@/lib/contact'
-import { LEGAL_NAME, OG_IMAGE, SEO_DESCRIPTION, SEO_TITLE, SERVICE_AREAS, SITE_NAME, SITE_URL } from '@/lib/site'
+import { HERO_IMAGE, LEGAL_NAME, OG_IMAGE, PAGE_MODIFIED, PAGE_PUBLISHED, SEO_DESCRIPTION, SEO_TITLE, SERVICE_AREAS, SITE_NAME, SITE_URL } from '@/lib/site'
 
 const ORG_ID = `${SITE_URL}/#organization`
 const SITE_ID = `${SITE_URL}/#website`
 const PAGE_ID = `${SITE_URL}/#webpage`
 const VISIT_ID = `${SITE_URL}/#the-visit`
 const AREA = SERVICE_AREAS.map(({ name }) => ({ '@type': 'State', name }))
+
+function imageObject({ url, width, height, alt }) {
+  return { '@type': 'ImageObject', url, width, height, caption: alt }
+}
 
 function service(name, description, url) {
   return {
@@ -67,16 +71,17 @@ export function structuredData() {
         name: SEO_TITLE,
         description: SEO_DESCRIPTION,
         inLanguage: 'en-US',
+        datePublished: PAGE_PUBLISHED,
+        dateModified: PAGE_MODIFIED,
         isPartOf: { '@id': SITE_ID },
         about: { '@id': ORG_ID },
-        primaryImageOfPage: {
-          '@type': 'ImageObject',
-          url: OG_IMAGE.url,
-          width: OG_IMAGE.width,
-          height: OG_IMAGE.height,
-          caption: OG_IMAGE.alt,
-        },
+        primaryImageOfPage: imageObject(OG_IMAGE),
+        image: [imageObject(OG_IMAGE), imageObject(HERO_IMAGE)],
         mainEntity: { '@id': VISIT_ID },
+        potentialAction: [
+          { '@type': 'CommunicateAction', name: 'Request a home visit', target: `${SITE_URL}/#contact` },
+          { '@type': 'CommunicateAction', name: 'Request an organization proposal', target: `${SITE_URL}/#services` },
+        ],
       },
     ],
   }

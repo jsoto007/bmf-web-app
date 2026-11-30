@@ -86,10 +86,12 @@ h1 em, h2 em { font-style: normal; color: var(--mint); }
 .trust-list li { display: flex; align-items: center; justify-content: center; gap: 12px; color: #294d44; font-weight: 650; font-size: .92rem; min-height: 35px; }
 .trust-list li + li { border-left: 1px solid #c8d9ca; }
 .trust-list .icon { width: 22px; height: 22px; }
+.trust-standards { text-decoration: none; }
+.trust-standards:hover { text-decoration: underline; text-underline-offset: .2em; }
 
 .section { padding-block: clamp(68px, 8.6vw, 135px); }
 .section-intro .eyebrow, .partner-card .eyebrow { color: #4d6c60; margin-bottom: 13px; }
-.section-intro h2, .partner-card h2 { font-size: clamp(3.15rem, 6.1vw, 6.4rem); }
+.section-intro h2, .partner-card h2, .not-found h1 { font-size: clamp(3.15rem, 6.1vw, 6.4rem); }
 .section-intro > p:not(.eyebrow), .partner-card p:not(.eyebrow) { margin-top: 16px; color: var(--muted); max-width: 565px; }
 .visit-intro { max-width: 700px; margin: 0 auto clamp(29px, 4vw, 55px); text-align: center; }
 .visit-intro > p:not(.eyebrow) { margin-inline: auto; }
@@ -463,7 +465,7 @@ body:has(.booking-dialog[open]) { overflow: hidden; }
 .booking-fields { display: grid; gap: 13px; }
 .fields-row .form-error, .booking-field .form-error { display: block; margin-top: 0; font-weight: 600; }
 .booking-field { display: grid; gap: 5px; color: var(--ink); font-size: .91rem; font-weight: 650; }
-.booking-field input, .booking-field select, .booking-field textarea { width: 100%; min-width: 0; min-height: 47px; padding: .5rem .75rem; border: 1px solid #bbcbbf; border-radius: 11px; background: #fffdf7; color: var(--ink); font: 500 1rem var(--sans); }
+.booking-field input, .booking-field select, .booking-field textarea { width: 100%; min-width: 0; min-height: 47px; padding: .5rem .75rem; border: 1px solid #82968a; border-radius: 11px; background: #fffdf7; color: var(--ink); font: 500 1rem var(--sans); }
 .booking-field textarea { resize: vertical; }
 .booking-field [aria-invalid="true"] { border-color: #a03b2a; }
 .booking-hint { color: var(--muted); font-size: .86rem; font-weight: 500; }
@@ -473,3 +475,8 @@ body:has(.booking-dialog[open]) { overflow: hidden; }
 .hero-caption { text-decoration: none; }
 .partner-info > summary::before { content: "+"; display: inline-block; width: 1.25em; color: #43685c; }
 .partner-info[open] > summary::before { content: "−"; }
+
+.booking-alt { margin-top: 16px; color: var(--muted); font-size: .88rem; text-align: right; }
+.booking-alt a { font-weight: 650; text-underline-offset: .2em; }
+.not-found { min-height: 60vh; }
+.not-found-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }

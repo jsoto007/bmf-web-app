@@ -9,6 +9,7 @@ const cormorant = localFont({
   display: 'swap',
   variable: '--font-cormorant',
   fallback: ['Georgia', 'serif'],
+  adjustFontFallback: 'Times New Roman',
 })
 
 const allowIndex = !['deploy-preview', 'branch-deploy'].includes(process.env.CONTEXT)
@@ -28,8 +29,10 @@ export const metadata = {
   referrer: 'origin-when-cross-origin',
   alternates: {
     canonical: '/',
+    languages: { 'en-US': '/', 'x-default': '/' },
     types: { 'text/plain': '/llms.txt' },
   },
+  appleWebApp: { title: 'Burdier', statusBarStyle: 'default' },
   robots: {
     index: allowIndex,
     follow: allowIndex,
