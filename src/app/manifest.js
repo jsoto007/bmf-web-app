@@ -7,8 +7,8 @@ export default function manifest() {
     description: SEO_DESCRIPTION,
     start_url: '/',
     display: 'browser',
-    background_color: '#f3f2f2',
-    theme_color: '#f3f2f2',
+    background_color: '#faf8f2',
+    theme_color: '#102c2c',
     icons: [
       { src: '/icon.png', sizes: '512x512', type: 'image/png' },
       { src: '/apple-icon.png', sizes: '180x180', type: 'image/png' },

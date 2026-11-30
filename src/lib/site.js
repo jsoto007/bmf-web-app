@@ -1,33 +1,20 @@
-/** Site-wide constants shared by metadata, structured data, robots, sitemap and llms.txt. */
-
+/** Shared business identity for the website and its search metadata. */
 export const SITE_URL = 'https://burdiermobilephlebotomy.com'
 export const SITE_NAME = 'Burdier Mobile Phlebotomy'
 export const LEGAL_NAME = 'Burdier Mobile Phlebotomy Corp.'
-
-/** ≤ 60 characters so it is not truncated in search results. */
-export const SEO_TITLE = 'Burdier Mobile Phlebotomy | Mobile Blood Draws in NY, NJ & CT'
-
-/** ≤ 155 characters for the same reason. */
+export const SEO_TITLE = 'Burdier Mobile Phlebotomy | Home Blood Draws in NY, NJ & CT'
 export const SEO_DESCRIPTION =
-  'Certified mobile phlebotomy for employers, research teams, practices, care facilities and patients at home. Serving New York, New Jersey and Connecticut.'
+  'Book an at-home blood draw with a certified mobile phlebotomist in New York, New Jersey, or Connecticut. Burdier comes to you and delivers samples to your lab.'
 
-export const KEYWORDS = [
-  'mobile phlebotomy',
-  'mobile phlebotomist',
-  'at-home blood draw',
-  'in-home blood draw',
-  'corporate wellness blood screening',
-  'clinical research specimen collection',
-  'mobile specimen collection',
-  'concierge blood draw',
-  'care facility phlebotomy',
-  'New York',
-  'New Jersey',
-  'Connecticut',
-  'Tri-State Area',
+export const SERVICE_AREAS = [
+  { code: 'NY', name: 'New York' },
+  { code: 'NJ', name: 'New Jersey' },
+  { code: 'CT', name: 'Connecticut' },
 ]
 
-export const STATES_SERVED = ['New York', 'New Jersey', 'Connecticut']
-export const STATE_CODES = ['US-NY', 'US-NJ', 'US-CT']
-
-export const OG_IMAGE = { url: `${SITE_URL}/og-image.png`, width: 1200, height: 630, alt: 'Burdier Mobile Phlebotomy — the lab, brought to your people. Serving NY, NJ and CT.' }
+export const OG_IMAGE = {
+  url: `${SITE_URL}/og-image.png`,
+  width: 1200,
+  height: 630,
+  alt: 'A mobile phlebotomist speaks with a patient in a sunlit living room.',
+}

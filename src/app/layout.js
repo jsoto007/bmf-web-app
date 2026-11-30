@@ -1,26 +1,17 @@
 import localFont from 'next/font/local'
-import { KEYWORDS, LEGAL_NAME, OG_IMAGE, SEO_DESCRIPTION, SEO_TITLE, SITE_NAME, SITE_URL } from '@/lib/site'
+import { LEGAL_NAME, OG_IMAGE, SEO_DESCRIPTION, SEO_TITLE, SITE_NAME, SITE_URL } from '@/lib/site'
 import './globals.css'
 
-// Self-hosted variable fonts (see src/app/fonts/README.md). Weights 400 and
-// 600 are the only ones the design uses; nothing is synthesised.
 const cormorant = localFont({
   src: './fonts/CormorantGaramond.woff2',
-  weight: '400 600',
+  weight: '300 700',
   style: 'normal',
   display: 'swap',
   variable: '--font-cormorant',
   fallback: ['Georgia', 'serif'],
 })
 
-const lora = localFont({
-  src: './fonts/Lora.woff2',
-  weight: '400 600',
-  style: 'normal',
-  display: 'swap',
-  variable: '--font-lora',
-  fallback: ['Georgia', 'serif'],
-})
+const allowIndex = !['deploy-preview', 'branch-deploy'].includes(process.env.CONTEXT)
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -29,7 +20,6 @@ export const metadata = {
     template: `%s | ${SITE_NAME}`,
   },
   description: SEO_DESCRIPTION,
-  keywords: KEYWORDS,
   applicationName: SITE_NAME,
   authors: [{ name: LEGAL_NAME, url: SITE_URL }],
   creator: LEGAL_NAME,
@@ -41,12 +31,12 @@ export const metadata = {
     types: { 'text/plain': '/llms.txt' },
   },
   robots: {
-    index: true,
-    follow: true,
+    index: allowIndex,
+    follow: allowIndex,
     nocache: false,
     googleBot: {
-      index: true,
-      follow: true,
+      index: allowIndex,
+      follow: allowIndex,
       'max-snippet': -1,
       'max-image-preview': 'large',
       'max-video-preview': -1,
@@ -71,14 +61,10 @@ export const metadata = {
   verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
     ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
     : undefined,
-  other: {
-    'geo.region': 'US-NY',
-    'geo.placename': 'New York',
-  },
 }
 
 export const viewport = {
-  themeColor: '#f3f2f2',
+  themeColor: '#102c2c',
   colorScheme: 'light',
   width: 'device-width',
   initialScale: 1,
@@ -86,8 +72,8 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${lora.variable}`}>
-      <body>
+    <html lang="en-US" className={cormorant.variable}>
+      <body id="top">
         <a href="#main" className="skip-link">
           Skip to content
         </a>

@@ -31,9 +31,11 @@ expect_body() { # expect_body <label> <grep pattern>
 }
 
 check "home page" 200 "$BASE/"
-expect_body "home has title" "<title>Burdier Mobile Phlebotomy"
+expect_body "home title targets blood draws at home" "<title>Burdier Mobile Phlebotomy | Home Blood Draws"
 expect_body "home has JSON-LD" 'application/ld+json'
-expect_body "home has canonical" 'rel="canonical"'
+expect_body "home has canonical" 'rel="canonical" href="https://burdiermobilephlebotomy[.]com[/]*"'
+expect_body "home includes home-visit service data" '"name":"At-home blood draws"'
+expect_body "home includes booking request form" 'id="booking-form"'
 check "robots.txt" 200 "$BASE/robots.txt";          expect_body "robots allows ClaudeBot" "ClaudeBot"
 check "sitemap.xml" 200 "$BASE/sitemap.xml";        expect_body "sitemap has home" "<loc>https://burdiermobilephlebotomy.com/</loc>"
 check "manifest" 200 "$BASE/manifest.webmanifest"
