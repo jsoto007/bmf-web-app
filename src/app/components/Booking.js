@@ -33,6 +33,7 @@ export function BookingButton({ mode = 'patient', state = '', recipient = RECIPI
 
 export default function BookingProvider({ children }) {
   const dialog = useRef(null)
+  const content = useRef(null)
   const heading = useRef(null)
   const trigger = useRef(null)
   const submitting = useRef(false)
@@ -49,9 +50,45 @@ export default function BookingProvider({ children }) {
 
   useEffect(() => {
     if (!opened || !dialog.current.open) return
-    dialog.current.scrollTop = 0
-    heading.current?.focus()
+    content.current.scrollTop = 0
+    heading.current?.focus({ preventScroll: true })
   }, [opened, step, complete])
+
+  useEffect(() => {
+    const viewport = window.visualViewport
+    const modal = dialog.current
+    const scrollArea = content.current
+    if (!opened || !viewport) return
+
+    let lastHeight = viewport.height
+
+    // On-screen keyboards can shrink the visible viewport without resizing the page.
+    function updateViewport() {
+      const { height, offsetTop } = viewport
+      modal.style.setProperty('--booking-viewport-height', `${height}px`)
+      modal.style.setProperty('--booking-viewport-top', `${offsetTop}px`)
+
+      const focused = document.activeElement
+      if (height < lastHeight && scrollArea.contains(focused) && focused.matches('.booking-field :is(input, select, textarea)')) {
+        const field = focused.getBoundingClientRect()
+        const area = scrollArea.getBoundingClientRect()
+        if (field.bottom > area.bottom - 12) scrollArea.scrollTop += field.bottom - area.bottom + 12
+        else if (field.top < area.top + 12) scrollArea.scrollTop += field.top - area.top - 12
+      }
+
+      lastHeight = height
+    }
+
+    updateViewport()
+    viewport.addEventListener('resize', updateViewport)
+    viewport.addEventListener('scroll', updateViewport)
+    return () => {
+      viewport.removeEventListener('resize', updateViewport)
+      viewport.removeEventListener('scroll', updateViewport)
+      modal.style.removeProperty('--booking-viewport-height')
+      modal.style.removeProperty('--booking-viewport-top')
+    }
+  }, [opened])
 
   function open(options, element) {
     if (dialog.current.open) return
@@ -176,12 +213,11 @@ export default function BookingProvider({ children }) {
           trigger.current?.focus({ preventScroll: true })
         }}
       >
-        <div className="booking-inner">
-          <div className="dialog-top">
-            <span className="eyebrow">{organization ? 'For organizations' : 'Home visit booking'}</span>
-            <button type="button" className="icon-button close-dialog" onClick={close} disabled={status === 'sending'} aria-label="Close request"><HomeIcon name="close" /></button>
-          </div>
-
+        <div className="dialog-top">
+          <span className="eyebrow">{organization ? 'For organizations' : 'Home visit booking'}</span>
+          <button type="button" className="icon-button close-dialog" onClick={close} disabled={status === 'sending'} aria-label="Close request"><HomeIcon name="close" /></button>
+        </div>
+        <div className="booking-content" ref={content}>
           {!organization && !complete && (
             <div className="booking-progress" aria-label="Booking progress">
               {['Visit', 'Contact', 'Review'].map((label, index) => (
@@ -217,7 +253,7 @@ export default function BookingProvider({ children }) {
                         <Field field={field('email')} label="Work email" error={errors.email}><input type="email" autoComplete="email" required /></Field>
                         <Field field={field('organization')} label="Organization"><input autoComplete="organization" /></Field>
                       </div>
-                      <div className="fields-row">
+                      <div className="fields-row fields-row-services">
                         <Field field={field('service')} label="Service needed"><select>{SERVICE_OPTIONS.map((option) => <option key={option}>{option}</option>)}</select></Field>
                         <Field field={field('volume')} label="Estimated draws per month"><select>{VOLUME_OPTIONS.map((option) => <option key={option}>{option}</option>)}</select></Field>
                       </div>
