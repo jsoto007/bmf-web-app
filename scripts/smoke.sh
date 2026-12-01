@@ -31,11 +31,18 @@ expect_body() { # expect_body <label> <grep pattern>
 }
 
 check "home page" 200 "$BASE/"
-expect_body "home has title" "<title>Burdier Mobile Phlebotomy"
+expect_body "home title targets blood draws at home" "<title>Burdier Mobile Phlebotomy | Home Blood Draws"
 expect_body "home has JSON-LD" 'application/ld+json'
-expect_body "home has canonical" 'rel="canonical"'
+expect_body "home has canonical" 'rel="canonical" href="https://burdiermobilephlebotomy[.]com[/]*"'
+expect_body "home includes home-visit service data" '"name":"At-home blood draws"'
+expect_body "home includes booking request form" 'id="booking-form"'
+expect_body "home includes page modification date" '"dateModified":"20[0-9][0-9]-'
 check "robots.txt" 200 "$BASE/robots.txt";          expect_body "robots allows ClaudeBot" "ClaudeBot"
 check "sitemap.xml" 200 "$BASE/sitemap.xml";        expect_body "sitemap has home" "<loc>https://burdiermobilephlebotomy.com/</loc>"
+expect_body "sitemap has the redesign hero image" '<image:loc>https://burdiermobilephlebotomy[.]com/home-visit[.]jpg</image:loc>'
+check "missing page" 404 "$BASE/smoke-test-missing-page"
+expect_body "missing page is noindex" 'name="robots" content="noindex'
+expect_body "missing page offers a home link" 'Back to the home page'
 check "manifest" 200 "$BASE/manifest.webmanifest"
 check "llms.txt" 200 "$BASE/llms.txt";              expect_body "llms.txt has heading" "# Burdier Mobile Phlebotomy"
 check "llms-full.txt" 200 "$BASE/llms-full.txt";    expect_body "llms-full has FAQ" "## Frequently asked questions"

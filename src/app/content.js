@@ -1,46 +1,74 @@
-/**
- * All page copy, in one place. Section components read from here so copy
- * edits never require touching layout code. Copy is final per the v3 handoff;
- * see README "Content to confirm" for claims still awaiting client sign-off.
- */
-
 export const NAV_LINKS = [
-  { label: 'Services', href: '#services' },
-  { label: 'Process', href: '#process' },
-  { label: 'Programs', href: '#engage' },
-  { label: 'FAQ', href: '#faq' },
+  { label: 'The home visit', href: '#the-visit' },
+  { label: 'Service area', href: '#coverage' },
+  { label: 'FAQs', href: '#faq' },
+  { label: 'For partners', href: '#partners' },
 ]
 
 export const HERO = {
-  metaLeft: 'Mobile specimen collection',
-  metaRight: 'New York · New Jersey · Connecticut',
-  lede:
-    'Certified mobile phlebotomists for employers, research teams, physician practices and care facilities — and for every patient who would rather not sit in a waiting room.',
-  plateLabel: 'Plate I',
-  plateCaption: 'Collection, wherever care happens',
-  facts: [
-    { figure: '20+', label: 'Years of industry experience in specimen collection' },
-    { figure: '3', label: 'States served across the New York Tri-State Area' },
-    { figure: '3×', label: 'Faster response since automating dispatch' },
+  title: ['Blood draws.', 'At home.'],
+  kicker: 'Mobile phlebotomy in NY, NJ & CT',
+  lede: 'Skip the trip to the lab. A certified Burdier phlebotomist comes to your home, takes time to put you at ease, and delivers your sample to the lab.',
+}
+
+export const HOME_VISIT = {
+  title: 'A little less to carry.',
+  lede: 'Regular lab work can take up a big part of the day. We make it easier for you or someone you care for, from setting a time to getting the sample to the lab.',
+  steps: [
+    {
+      label: 'Schedule',
+      icon: 'calendar',
+      title: 'Pick a time that fits.',
+      body: 'Request an at-home blood draw for yourself or someone you help care for. Our team confirms a time and lets you know what to have ready, including your lab order.',
+    },
+    {
+      label: 'Home visit',
+      icon: 'home',
+      title: 'Get comfortable at home.',
+      body: 'Your phlebotomist arrives with the supplies for your draw. Settle into a comfortable seat, ask any questions, and tell us what would help you feel more at ease.',
+    },
+    {
+      label: 'Lab delivery',
+      icon: 'shield',
+      title: 'We take it to the lab.',
+      body: 'We label and securely package your sample for delivery to the lab on your order. Ask your ordering provider or lab how and when your results will be shared.',
+    },
   ],
 }
 
-export const DOORS = [
+export const COVERAGE = {
+  title: ['Stay home.', 'We’ll make the trip.'],
+  lede: 'Burdier serves the New York Tri-State Area. Choose your state for the next step.',
+  body: 'Share your ZIP code when you request a visit. Our team will confirm whether we can come to your address.',
+}
+
+export const FAQ = [
   {
-    mode: 'org',
-    kicker: 'For organizations',
-    title: 'Run a collection program that just works.',
-    body: 'Onsite screenings, research visits and recurring rounds — scoped, staffed and coordinated end to end, with every sample delivered to your lab.',
-    cta: 'Request a proposal',
+    question: 'What do I need for a home visit?',
+    answer: 'Have the lab order from your provider available. Your phlebotomist brings the collection supplies. If you have questions about preparing for a specific test, check the instructions from your ordering provider or lab.',
   },
   {
-    mode: 'patient',
-    kicker: 'For patients & families',
-    title: 'Your blood draw, at your kitchen table.',
-    body: 'A certified phlebotomist comes to your home at a time that suits you. No waiting room, no travel — ideal for seniors and periodic testing.',
-    cta: 'Book a home visit',
+    question: 'Can I book for someone else?',
+    answer: 'Yes. Choose “Someone I care for” when you start a request. You can also call us to talk through scheduling a visit for a loved one.',
+  },
+  {
+    question: 'What if I’m nervous about blood draws?',
+    answer: 'Let us know what helps you feel more comfortable. You can ask your phlebotomist to explain what’s happening, request a moment before beginning, or have someone sit with you.',
+  },
+  {
+    question: 'Where does my sample go?',
+    answer: 'We deliver your sample to the lab listed on your order. Your lab or ordering provider can tell you how to get your results.',
+  },
+  {
+    question: 'How do I confirm coverage and cost?',
+    answer: 'Call (516) 508-1898 with your ZIP code to confirm service availability and ask for a quote for your visit.',
   },
 ]
+
+export const PARTNERS = {
+  title: 'Need visits for a group?',
+  lede: 'We work with physician practices, labs, care facilities, employers, and research teams across the Tri-State Area.',
+}
 
 export const SERVICES = {
   kicker: 'Services',
@@ -136,63 +164,4 @@ export const PROGRAMS = {
       featured: false,
     },
   ],
-}
-
-export const FAQ = {
-  kicker: 'Questions',
-  title: 'What partners ask first.',
-  items: [
-    {
-      q: 'Which areas do you cover?',
-      a: 'We serve New York, New Jersey and Connecticut. For multi-site programs, share your locations and we will confirm coverage and staffing in the proposal.',
-    },
-    {
-      q: 'Can you staff a large onsite screening?',
-      a: 'Yes. We scope phlebotomist headcount, station layout and appointment flow to your expected participation, so lines stay short and employees return to work quickly.',
-    },
-    {
-      q: 'How are samples transported to the lab?',
-      a: 'Each sample is labeled at the draw, packaged to lab specification and delivered directly to your designated laboratory with a documented hand-off.',
-    },
-    {
-      q: 'Do you work with our existing lab and requisitions?',
-      a: 'We collect against your requisitions and deliver to your chosen lab, and can coordinate kits for specialty and research protocols.',
-    },
-    {
-      q: 'How quickly can we get started?',
-      a: 'Single visits can often be booked within days. Recurring and enterprise programs begin with a short scoping call, followed by a written proposal.',
-    },
-  ],
-}
-
-export const CONTACT = {
-  kicker: 'Contact',
-  title: "Let's plan your collection program.",
-  lede: "Tell us about your team, sites and volume. We'll respond with a scoped proposal — usually within one business day.",
-  coverage: 'NY · NJ · CT',
-  org: {
-    segLabel: 'An organization',
-    notesLabel: 'Tell us about the program',
-    notesPlaceholder: 'Sites, timing, number of participants, lab partner…',
-    cta: 'Request a proposal',
-    thanks: 'A coordinator will contact you within one business day to scope your program.',
-  },
-  patient: {
-    segLabel: 'Myself or family',
-    notesLabel: 'Notes (optional)',
-    notesPlaceholder: 'Lab name, tests ordered, access instructions…',
-    cta: 'Request a home visit',
-    thanks: 'A representative will call shortly to confirm your appointment time.',
-  },
-}
-
-export const FOOTER = {
-  links: [
-    { label: 'Services', href: '#services' },
-    { label: 'Process', href: '#process' },
-    { label: 'Programs', href: '#engage' },
-    { label: 'Contact', href: '#contact' },
-  ],
-  legal: 'Burdier Mobile Phlebotomy Corp. · New York, NY',
-  tagline: 'Serving the New York Tri-State Area',
 }
